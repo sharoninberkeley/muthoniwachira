@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sharon Muthoni Wachira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --blush:#F5ECE6;--rose:#EDD5C8;--nude:#D9B8A8;--dusty:#C4967E;
+      --terracotta:#A0624A;--deep:#3D1F14;--champagne:#FAF6F3;
+      --warm-white:#FDFAF8;--text:#2A1510;--muted:#8C6255;--accent:#7A9E7E;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'Jost',sans-serif;background:var(--warm-white);color:var(--text);overflow-x:hidden;}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:22px 60px;background:rgba(253,250,248,0.93);backdrop-filter:blur(16px);border-bottom:1px solid var(--rose);}
+    .nav-brand{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--deep);text-decoration:none;}
+    .nav-links{display:flex;gap:36px;list-style:none;}
+    .nav-links a{font-size:0.72rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.2s;}
+    .nav-links a:hover{color:var(--terracotta);}
+    #hero{min-height:100vh;display:grid;grid-template-columns:1.1fr 0.9fr;padding-top:80px;}
+    .hero-left{display:flex;flex-direction:column;justify-content:center;padding:80px 72px 80px 80px;}
+    .hero-loc{font-size:0.7rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;color:var(--dusty);margin-bottom:28px;display:flex;align-items:center;gap:12px;}
+    .hero-loc::before{content:'';width:28px;height:1px;background:var(--dusty);}
+    h1.hero-name{font-family:'Playfair Display',serif;font-size:clamp(3.8rem,5.5vw,6.2rem);font-weight:400;line-height:1.0;color:var(--deep);margin-bottom:24px;}
+    h1.hero-name em{font-style:italic;color:var(--terracotta);}
+    .hero-role{font-size:1rem;font-weight:300;color:var(--muted);line-height:1.75;max-width:480px;margin-bottom:44px;}
+    .hero-role strong{color:var(--text);font-weight:500;}
+    .hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:48px;}
+    .pill{padding:5px 14px;border:1px solid var(--nude);border-radius:99px;font-size:0.7rem;letter-spacing:0.06em;color:var(--muted);}
+    .hero-actions{display:flex;gap:16px;}
+    .btn-dark{padding:14px 36px;background:var(--deep);color:var(--warm-white);font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;font-weight:500;text-decoration:none;border-radius:2px;transition:opacity 0.2s,transform 0.15s;}
+    .btn-dark:hover{opacity:0.85;transform:translateY(-1px);}
+    .btn-ghost{padding:14px 36px;border:1px solid var(--deep);color:var(--deep);font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;font-weight:500;text-decoration:none;border-radius:2px;transition:all 0.2s;}
+    .btn-ghost:hover{background:var(--deep);color:var(--warm-white);}
+    .hero-right{background:var(--blush);position:relative;overflow:hidden;}
+    .hero-photo{width:100%;height:100%;object-fit:cover;object-position:center top;}
+    .hero-photo-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--dusty);background:linear-gradient(160deg,var(--blush) 0%,var(--rose) 100%);font-size:0.82rem;text-align:center;padding:40px;}
+    .hero-photo-placeholder .ph-icon{font-size:2.8rem;opacity:0.35;}
+    .hero-tag{position:absolute;bottom:44px;left:44px;background:var(--deep);color:var(--champagne);padding:16px 22px;border-radius:2px;}
+    .hero-tag-top{font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;opacity:0.5;margin-bottom:5px;}
+    .hero-tag-main{font-family:'Playfair Display',serif;font-size:1rem;font-weight:500;}
+    .numbers{background:var(--deep);color:var(--champagne);display:grid;grid-template-columns:repeat(4,1fr);padding:56px 80px;}
+    .num-item{text-align:center;border-right:1px solid rgba(255,255,255,0.08);padding:0 24px;}
+    .num-item:last-child{border-right:none;}
+    .num-val{font-family:'Playfair Display',serif;font-size:3.2rem;font-weight:400;color:var(--nude);line-height:1;margin-bottom:10px;}
+    .num-label{font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;opacity:0.5;}
+    section{padding:110px 80px;}
+    .eyebrow{font-size:0.68rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--terracotta);font-weight:500;margin-bottom:16px;display:flex;align-items:center;gap:12px;}
+    .eyebrow::after{content:'';flex:0 0 32px;height:1px;background:var(--nude);}
+    h2.section-title{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,3.8vw,4rem);font-weight:400;line-height:1.1;color:var(--deep);margin-bottom:56px;}
+    h2.section-title em{font-style:italic;color:var(--terracotta);}
+    #about{background:var(--champagne);display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center;}
+    .about-body{display:flex;flex-direction:column;gap:18px;}
+    .about-body p{font-size:1rem;line-height:1.9;color:var(--muted);}
+    .about-body p strong{color:var(--text);font-weight:500;}
+    .about-quote{padding:24px 28px;border-left:3px solid var(--dusty);background:var(--blush);border-radius:0 4px 4px 0;}
+    .about-quote p{font-family:'Playfair Display',serif;font-size:1.15rem;font-style:italic;color:var(--terracotta);line-height:1.5;}
+    .about-visual{position:relative;}
+    .about-frame{width:100%;aspect-ratio:3/4;background:var(--rose);border-radius:2px;overflow:hidden;}
+    .about-frame img{width:100%;height:100%;object-fit:cover;}
+    .about-frame-ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--dusty);font-size:0.8rem;opacity:0.5;}
+    .about-float{position:absolute;bottom:-28px;right:-28px;background:var(--accent);color:white;padding:22px 26px;border-radius:2px;max-width:190px;}
+    .about-float p{font-family:'Playfair Display',serif;font-size:1rem;font-style:italic;line-height:1.5;}
+    #projects{background:var(--warm-white);}
+    .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;}
+    .proj-card{position:relative;aspect-ratio:4/5;overflow:hidden;cursor:pointer;}
+    .proj-bg{width:100%;height:100%;transition:transform 0.6s ease;}
+    .proj-card:hover .proj-bg{transform:scale(1.05);}
+    .proj-overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(61,31,20,0.92) 0%,transparent 100%);padding:36px 28px 28px;transform:translateY(6px);transition:transform 0.3s ease;}
+    .proj-card:hover .proj-overlay{transform:translateY(0);}
+    .proj-tag{font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--rose);font-weight:500;margin-bottom:6px;}
+    .proj-name{font-family:'Playfair Display',serif;font-size:1.4rem;color:white;font-weight:400;line-height:1.2;margin-bottom:8px;}
+    .proj-desc{font-size:0.78rem;color:rgba(255,255,255,0.6);line-height:1.5;margin-bottom:14px;}
+    .proj-link{font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--nude);text-decoration:none;font-weight:500;}
+    #publications{background:var(--blush);}
+    .pub-list{display:flex;flex-direction:column;}
+    .pub-item{display:grid;grid-template-columns:100px 1fr auto;gap:32px;align-items:start;padding:32px 0;border-bottom:1px solid var(--rose);}
+    .pub-item:first-child{border-top:1px solid var(--rose);}
+    .pub-year{font-family:'Playfair Display',serif;font-size:0.95rem;color:var(--terracotta);font-weight:500;padding-top:2px;}
+    .pub-title{font-size:1rem;font-weight:500;color:var(--deep);margin-bottom:6px;line-height:1.4;}
+    .pub-context{font-size:0.82rem;color:var(--muted);line-height:1.6;}
+    .pub-badge{padding:4px 12px;background:var(--rose);border-radius:99px;font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--terracotta);font-weight:500;white-space:nowrap;align-self:start;}
+    #speaking{background:var(--warm-white);}
+    .speaking-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+    .speak-card{background:var(--champagne);padding:40px 36px;border:1px solid var(--rose);transition:background 0.2s;}
+    .speak-card:hover{background:var(--blush);}
+    .speak-event{font-size:0.62rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--terracotta);font-weight:500;margin-bottom:14px;}
+    .speak-title{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--deep);line-height:1.3;margin-bottom:12px;}
+    .speak-detail{font-size:0.82rem;color:var(--muted);line-height:1.6;}
+    #ventures{background:var(--deep);}
+    #ventures .eyebrow{color:var(--nude);}
+    #ventures .eyebrow::after{background:rgba(255,255,255,0.15);}
+    #ventures h2.section-title{color:var(--champagne);}
+    #ventures h2.section-title em{color:var(--nude);}
+    .ventures-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
+    .venture-card{padding:52px 48px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);transition:background 0.3s;}
+    .venture-card:hover{background:rgba(255,255,255,0.07);}
+    .v-num{font-family:'Playfair Display',serif;font-size:4rem;font-weight:400;color:rgba(217,184,168,0.15);line-height:1;margin-bottom:20px;}
+    .v-name{font-family:'Playfair Display',serif;font-size:2rem;font-weight:400;color:var(--champagne);margin-bottom:8px;}
+    .v-sub{font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--nude);margin-bottom:18px;}
+    .v-desc{font-size:0.88rem;line-height:1.8;color:rgba(250,246,243,0.5);margin-bottom:28px;}
+    .v-link{font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--nude);text-decoration:none;font-weight:500;border-bottom:1px solid rgba(217,184,168,0.3);padding-bottom:2px;transition:border-color 0.2s;}
+    .v-link:hover{border-color:var(--nude);}
+    #cv{background:var(--champagne);}
+    .cv-wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:80px;}
+    .cv-timeline{display:flex;flex-direction:column;gap:36px;}
+    .cv-entry{display:grid;grid-template-columns:90px 1fr;gap:24px;align-items:start;}
+    .cv-yr{font-family:'Playfair Display',serif;font-size:0.82rem;color:var(--terracotta);font-weight:500;text-align:right;padding-top:3px;}
+    .cv-role{font-weight:500;font-size:0.95rem;color:var(--deep);margin-bottom:3px;}
+    .cv-org{font-size:0.78rem;color:var(--terracotta);margin-bottom:6px;}
+    .cv-detail{font-size:0.78rem;color:var(--muted);line-height:1.65;}
+    .cv-aside{position:sticky;top:100px;}
+    .cv-panel{background:var(--deep);color:var(--champagne);padding:36px;border-radius:2px;margin-bottom:16px;}
+    .cv-panel-title{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--champagne);margin-bottom:20px;}
+    .cv-skills{list-style:none;display:flex;flex-direction:column;gap:10px;}
+    .cv-skills li{font-size:0.78rem;color:rgba(250,246,243,0.55);display:flex;align-items:center;gap:10px;}
+    .cv-skills li::before{content:'';width:16px;height:1px;background:var(--nude);flex-shrink:0;}
+    .cv-dl{display:block;padding:15px 24px;background:var(--terracotta);color:white;text-decoration:none;font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;font-weight:500;text-align:center;border-radius:2px;transition:opacity 0.2s;}
+    .cv-dl:hover{opacity:0.85;}
+    #contact{background:var(--blush);text-align:center;}
+    .contact-sub{font-family:'Playfair Display',serif;font-size:1.3rem;font-style:italic;color:var(--muted);margin-bottom:52px;line-height:1.6;}
+    .contact-grid{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;}
+    .c-link{padding:14px 36px;font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;font-weight:500;text-decoration:none;border-radius:2px;transition:all 0.2s;}
+    .c-link.primary{background:var(--deep);color:var(--champagne);}
+    .c-link.secondary{border:1px solid var(--deep);color:var(--deep);}
+    .c-link:hover{opacity:0.8;transform:translateY(-2px);}
+    footer{background:var(--deep);color:rgba(250,246,243,0.35);padding:32px 80px;display:flex;justify-content:space-between;align-items:center;font-size:0.72rem;letter-spacing:0.05em;}
+    footer a{color:var(--nude);text-decoration:none;}
+    .fade{opacity:0;transform:translateY(24px);transition:opacity 0.75s ease,transform 0.75s ease;}
+    .fade.in{opacity:1;transform:translateY(0);}
+    @media(max-width:960px){
+      nav{padding:16px 24px;}.nav-links{gap:20px;}
+      #hero{grid-template-columns:1fr;min-height:auto;}.hero-left{padding:100px 24px 60px;}.hero-right{height:70vw;}
+      .numbers{grid-template-columns:repeat(2,1fr);padding:40px 24px;gap:32px;}
+      section{padding:72px 24px;}
+      #about{grid-template-columns:1fr;gap:48px;}
+      .projects-grid,.speaking-grid{grid-template-columns:1fr 1fr;}
+      .ventures-grid{grid-template-columns:1fr;}
+      .cv-wrap{grid-template-columns:1fr;}.cv-aside{position:static;}
+      footer{flex-direction:column;gap:10px;text-align:center;padding:24px;}
+    }
+    @media(max-width:600px){.projects-grid,.speaking-grid{grid-template-columns:1fr;}.pub-item{grid-template-columns:1fr;gap:8px;}}
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-brand">Sharon Wachira</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#publications">Writing</a></li>
+    <li><a href="#speaking">Speaking</a></li>
+    <li><a href="#ventures">Ventures</a></li>
+    <li><a href="#cv">CV</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="hero-left fade">
+    <p class="hero-loc">Nairobi &rarr; Berkeley, California</p>
+    <h1 class="hero-name">Sharon<br><em>Muthoni</em><br>Wachira</h1>
+    <p class="hero-role"><strong>NSF Fellow</strong> and UC Berkeley Development Engineer at the intersection of <strong>clean energy, climate policy,</strong> and community impact. From Mathare to Berkeley &mdash; building systems that work for everyone.</p>
+    <div class="hero-pills">
+      <span class="pill">Energy &amp; Climate</span>
+      <span class="pill">Carbon Capture</span>
+      <span class="pill">GIS &amp; Remote Sensing</span>
+      <span class="pill">Public Policy</span>
+      <span class="pill">Social Entrepreneurship</span>
+    </div>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-dark">View My Work</a>
+      <a href="#contact" class="btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <!-- TO ADD PHOTO: replace div below with <img src="images/hero.jpg" alt="Sharon Wachira" class="hero-photo" /> -->
+    <div class="hero-photo-placeholder">
+      <span class="ph-icon">&#128247;</span>
+      <strong>Your hero photo goes here</strong>
+      <span>Upload as images/hero.jpg</span>
+    </div>
+    <div class="hero-tag">
+      <p class="hero-tag-top">Currently</p>
+      <p class="hero-tag-main">UC Berkeley &mdash; MDevEng</p>
+    </div>
+  </div>
+</section>
+
+<div class="numbers">
+  <div class="num-item"><p class="num-val">9+</p><p class="num-label">Years Experience</p></div>
+  <div class="num-item"><p class="num-val">70+</p><p class="num-label">Youth Placed in Jobs</p></div>
+  <div class="num-item"><p class="num-val">7M+</p><p class="num-label">Campaign Impressions</p></div>
+  <div class="num-item"><p class="num-val">3</p><p class="num-label">Ventures Founded</p></div>
+</div>
+
+<section id="about">
+  <div>
+    <p class="eyebrow fade">My Story</p>
+    <h2 class="section-title fade">Rooted in<br><em>Mathare,</em><br>reaching the world</h2>
+    <div class="about-body fade">
+      <p>I grew up in Mathare &mdash; one of Nairobi's densest communities, 68,000 people per square kilometer &mdash; where scarcity and ingenuity live side by side. I did homework by kerosene lamp, walked 3km to school, and watched my mother build a business from nothing.</p>
+      <div class="about-quote">
+        <p>"The community held a harambee to pay my high school fees. That is what it means to be held &mdash; and what I now try to give back."</p>
+      </div>
+      <p>I studied Petroleum Chemistry at Kisii University, worked at <strong>KenGen's geothermal fields</strong> in the Rift Valley, and founded two companies before earning a <strong>Mastercard Foundation Scholarship</strong> to UC Berkeley.</p>
+      <p>Today I am an <strong>NSF Digital Transformation of Development Fellow</strong>, researching carbon capture policy and AI for development &mdash; building systems that create lasting impact in communities like mine.</p>
+      <a href="#cv" class="btn-ghost" style="align-self:flex-start;margin-top:12px;">Read Full Background</a>
+    </div>
+  </div>
+  <div class="about-visual fade">
+    <div class="about-frame">
+      <!-- <img src="images/about.jpg" alt="Sharon in the field" /> -->
+      <div class="about-frame-ph">
+        <span style="font-size:2.5rem;">&#128247;</span>
+        <span>Field or candid photo<br>images/about.jpg</span>
+      </div>
+    </div>
+    <div class="about-float"><p>"Where a skill becomes a shield."</p></div>
+  </div>
+</section>
+
+<section id="projects">
+  <p class="eyebrow fade">Work &amp; Research</p>
+  <h2 class="section-title fade">Projects &amp; <em>Portfolio</em></h2>
+  <div class="projects-grid">
+    <div class="proj-card fade">
+      <div class="proj-bg" style="background:linear-gradient(150deg,#D9B8A8,#A0624A);"></div>
+      <!-- <img src="images/proj-ccs.jpg" alt="CCS Research" /> -->
+      <div class="proj-overlay"><p class="proj-tag">Policy Research</p><p class="proj-name">CCS Subsidy Policy Framework</p><p class="proj-desc">Federal policy framework for subsidizing geological carbon capture at industrial emission points in California.</p><a href="#" class="proj-link">Read More &rarr;</a></div>
+    </div>
+    <div class="proj-card fade">
+      <div class="proj-bg" style="background:linear-gradient(150deg,#7A9E7E,#3D6641);"></div>
+      <div class="proj-overlay"><p class="proj-tag">GIS &amp; Remote Sensing</p><p class="proj-name">Carbon Hub Siting &mdash; Calpine</p><p class="proj-desc">GIS spatial model using Google Earth Engine for optimal carbon storage locations in the Bay Area.</p><a href="#" class="proj-link">View Map &rarr;</a></div>
+    </div>
+    <div class="proj-card fade">
+      <div class="proj-bg" style="background:linear-gradient(150deg,#C4967E,#6B3A24);"></div>
+      <div class="proj-overlay"><p class="proj-tag">Development Engineering</p><p class="proj-name">Kenya Energy Access Gap</p><p class="proj-desc">Mapping Kenya's electricity access gap using geospatial data, institutional analysis, and field research.</p><a href="#" class="proj-link">Explore &rarr;</a></div>
+    </div>
+    <div class="proj-card fade">
+      <div class="proj-bg" style="background:linear-gradient(150deg,#B5C4D4,#4A6478);"></div>
+      <div class="proj-overlay"><p class="proj-tag">Carbon Markets</p><p class="proj-name">Carbon Credits for East Africa</p><p class="proj-desc">Policy paper on leveraging carbon credit markets as a revenue stream for clean technology in East Africa.</p><a href="#" class="proj-link">Read Paper &rarr;</a></div>
+    </div>
+    <div class="proj-card fade">
+      <div class="proj-bg" style="background:linear-gradient(150deg,#EDD5C8,#C4967E);"></div>
+      <div class="proj-overlay"><p class="proj-tag">Field Research</p><p class="proj-name">Geothermal Analysis &mdash; KenGen</p><p class="proj-desc">Reservoir data analysis, well logging, and petrographic analysis at Africa's largest geothermal operation.</p><a href="#" class="proj-link">Details &rarr;</a></div>
+    </div>
+    <div class="proj-card fade">
+      <div class="proj-bg" style="background:linear-gradient(150deg,#9E8EC4,#4A3878);"></div>
+      <div class="proj-overlay"><p class="proj-tag">NSF Fellowship</p><p class="proj-name">AI for Development Research</p><p class="proj-desc">Researching how machine learning can accelerate sustainable development outcomes for low-income communities.</p><a href="#" class="proj-link">Learn More &rarr;</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="publications">
+  <p class="eyebrow fade">Writing &amp; Research</p>
+  <h2 class="section-title fade">Publications &amp; <em>Policy Papers</em></h2>
+  <div class="pub-list">
+    <div class="pub-item fade">
+      <p class="pub-year">2026</p>
+      <div><p class="pub-title">A Policy Framework for Subsidizing Geological Carbon Capture at Industrial Emission Points</p><p class="pub-context">NSF Digital Transformation of Development Fellowship &mdash; UC Berkeley. Examines financing gaps in US CCS deployment and proposes targeted federal subsidy mechanisms.</p></div>
+      <span class="pub-badge">In Progress</span>
+    </div>
+    <div class="pub-item fade">
+      <p class="pub-year">2025</p>
+      <div><p class="pub-title">Carbon Credits as a Revenue Stream for Clean Technology in East Africa</p><p class="pub-context">Policy paper for NGO partners, Mangrove Water Project, UC Berkeley. Synthesizes carbon market mechanisms, regulatory frameworks, and financial modeling.</p></div>
+      <span class="pub-badge">Published</span>
+    </div>
+    <div class="pub-item fade">
+      <p class="pub-year">2025</p>
+      <div><p class="pub-title">Why Kenya's Electricity Access Gap Persists Despite Decades of Reform</p><p class="pub-context">DEVENG 220, Critical Systems of Development. Central argument: Kenya's electricity gap is a political choice, not a technical inevitability.</p></div>
+      <span class="pub-badge">Academic</span>
+    </div>
+  </div>
+</section>
+
+<section id="speaking">
+  <p class="eyebrow fade">Speaking &amp; Media</p>
+  <h2 class="section-title fade">Talks &amp; <em>Appearances</em></h2>
+  <div class="speaking-grid">
+    <div class="speak-card fade"><p class="speak-event">March 2026 &mdash; Houston, TX</p><p class="speak-title">CERAWeek NextGen Cohort 2026</p><p class="speak-detail">Selected for the NextGen Cohort at the world's premier energy conference. Attended Future Energy Leaders reception and industry engagement sessions.</p></div>
+    <div class="speak-card fade"><p class="speak-event">2025 &mdash; San Diego, CA</p><p class="speak-title">Carbon Capture Research Conference</p><p class="speak-detail">Presented research on CCS policy and financing gaps. Pitched carbon removal policy framework to industry practitioners and researchers.</p></div>
+    <div class="speak-card fade"><p class="speak-event">2025 &mdash; UC Berkeley</p><p class="speak-title">I-House Kenya Cultural Exhibition</p><p class="speak-detail">Represented Kenya and East African innovation at International House Berkeley. Spoke on the intersection of culture, technology, and development.</p></div>
+    <div class="speak-card fade"><p class="speak-event">Ongoing &mdash; UC Berkeley</p><p class="speak-title">Graduate Student Instructor, Coastal Processes</p><p class="speak-detail">Teaching Earth and Planetary Sciences. Designed infographic summaries translating complex geoscience concepts for diverse student audiences.</p></div>
+    <div class="speak-card fade"><p class="speak-event">2023 &mdash; Nairobi, Kenya</p><p class="speak-title">Youth Energy Summit</p><p class="speak-detail">Met and was mentored by Professor Daniel Kammen. Spoke on renewable energy access and youth entrepreneurship in East Africa.</p></div>
+    <div class="speak-card fade"><p class="speak-event">2025 &mdash; Bay Area</p><p class="speak-title">WFI Mentorship Program</p><p class="speak-detail">Paired with Ignacio Valley High School students. Shared journey from Mathare to Berkeley on overcoming barriers in STEM and engineering.</p></div>
+  </div>
+</section>
+
+<section id="ventures">
+  <p class="eyebrow fade">Entrepreneurship</p>
+  <h2 class="section-title fade">Ventures I've <em>Built</em></h2>
+  <div class="ventures-grid">
+    <div class="venture-card fade"><p class="v-num">01</p><h3 class="v-name">Chanuka</h3><p class="v-sub">Where a Skill Becomes a Shield</p><p class="v-desc">A talent pipeline in Kibera equipping youth with practical skills. Funded by Projects for Peace ($10,000) and I-House Berkeley.</p><a href="https://chanuka.training" class="v-link" target="_blank">chanuka.training &rarr;</a></div>
+    <div class="venture-card fade"><p class="v-num">02</p><h3 class="v-name">PM Digital</h3><p class="v-sub">Digital Agency &mdash; Nairobi</p><p class="v-desc">Full-service digital communications agency built from Mathare. 70+ Gen Z youth placed in digital economy jobs. 7M+ impressions for East African businesses.</p><a href="https://pm-website-xmj7.vercel.app" class="v-link" target="_blank">Visit PM Digital &rarr;</a></div>
+    <div class="venture-card fade"><p class="v-num">03</p><h3 class="v-name">Afterlife Services</h3><p class="v-sub">Compassionate Funeral Services &mdash; Nairobi</p><p class="v-desc">Tech-enabled funeral services providing dignified, personalized end-of-life support for families. Built with deep empathy for Kenya's multicultural community.</p><a href="#contact" class="v-link">Get in touch &rarr;</a></div>
+    <div class="venture-card fade"><p class="v-num">04</p><h3 class="v-name">Recognition</h3><p class="v-sub">Awards &amp; Fellowships</p><p class="v-desc">Mastercard Foundation Scholar. NSF DToD Fellow. CERAWeek NextGen Cohort 2026. Projects for Peace Grantee. Rotary Cultural Exchange Program.</p><a href="#cv" class="v-link">See full CV &rarr;</a></div>
+  </div>
+</section>
+
+<section id="cv">
+  <p class="eyebrow fade">Background</p>
+  <h2 class="section-title fade">Experience &amp; <em>Education</em></h2>
+  <div class="cv-wrap">
+    <div class="cv-timeline">
+      <div class="cv-entry fade"><p class="cv-yr">2025&ndash;Now</p><div><p class="cv-role">NSF DToD Fellow &amp; MDevEng Candidate</p><p class="cv-org">UC Berkeley</p><p class="cv-detail">Carbon capture policy, machine learning for development, GIS and remote sensing. GSI for Earth &amp; Planetary Sciences.</p></div></div>
+      <div class="cv-entry fade"><p class="cv-yr">Feb 2026</p><div><p class="cv-role">Field Researcher &mdash; Carbon Capture &amp; GIS Siting</p><p class="cv-org">Calpine CCS Pilot Program, Pittsburg CA</p><p class="cv-detail">GIS spatial model using Google Earth Engine for optimal carbon storage hub locations.</p></div></div>
+      <div class="cv-entry fade"><p class="cv-yr">2022&ndash;Now</p><div><p class="cv-role">Founder &amp; Director of Communications</p><p class="cv-org">PM Digital, Nairobi</p><p class="cv-detail">Digital agency. 70+ youth placed. 7M+ campaign impressions. Strategic partnerships across East Africa.</p></div></div>
+      <div class="cv-entry fade"><p class="cv-yr">Feb&ndash;Nov 2022</p><div><p class="cv-role">Business Development &amp; Drill Bit Consultant</p><p class="cv-org">Tsavo Oilfield Services / Baker Hughes, Nairobi</p><p class="cv-detail">PDC drill bit trials at GDC Baringo-Silali. Water treatment training. 3 national energy contracts secured.</p></div></div>
+      <div class="cv-entry fade"><p class="cv-yr">Feb&ndash;Nov 2019</p><div><p class="cv-role">Engineering Analyst &mdash; Petroleum Geologist</p><p class="cv-org">Kenya Electricity Generating Co. (KenGen), Naivasha</p><p class="cv-detail">Geothermal reservoir analysis, well logging, petrographic analysis at Africa's largest geothermal operation.</p></div></div>
+      <div class="cv-entry fade"><p class="cv-yr">2016&ndash;2020</p><div><p class="cv-role">BSc Petroleum Chemistry &amp; Engineering</p><p class="cv-org">Kisii University, Kenya</p><p class="cv-detail">Research: environmental impact of heavy metals in geothermal effluents at Olkaria. Second-class upper.</p></div></div>
+    </div>
+    <div class="cv-aside">
+      <div class="cv-panel fade">
+        <p class="cv-panel-title">Technical Skills</p>
+        <ul class="cv-skills">
+          <li>Python, R, SQL, Jupyter</li><li>Machine learning, random forest</li>
+          <li>GIS, ArcGIS, Google Earth Engine</li><li>GHG accounting, IPCC frameworks</li>
+          <li>Carbon capture &amp; storage policy</li><li>Well logging, petrographic analysis</li>
+          <li>AutoCAD, MATLAB, Excel modeling</li>
+        </ul>
+      </div>
+      <div class="cv-panel fade">
+        <p class="cv-panel-title">Communications &amp; Policy</p>
+        <ul class="cv-skills">
+          <li>Corporate communications</li><li>Executive &amp; public affairs messaging</li>
+          <li>Government relations</li><li>Policy paper writing</li>
+          <li>ESG &amp; sustainability reporting</li><li>Strategic partnerships, NGOs</li>
+        </ul>
+      </div>
+      <a href="Sharon_CV_Updated_Professional.pdf" download class="cv-dl fade">Download Full CV (PDF)</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <p class="eyebrow fade" style="justify-content:center;">Let's Connect</p>
+  <h2 class="section-title fade" style="text-align:center;">Open to <em>collaboration</em></h2>
+  <p class="contact-sub fade">Research partnerships, fellowships, speaking invitations, and conversations about energy, climate, and development.</p>
+  <div class="contact-grid fade">
+    <a href="mailto:sharon_wachira@berkeley.edu" class="c-link primary">Email Me</a>
+    <a href="https://linkedin.com/in/sharon-wachira-999275183" class="c-link secondary" target="_blank">LinkedIn</a>
+  </div>
+</section>
+
+<footer>
+  <span>Sharon Muthoni Wachira &mdash; <a href="https://muthoniwachira.com">muthoniwachira.com</a></span>
+  <span>Berkeley, CA &bull; Nairobi, Kenya</span>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(e => {
+    e.forEach(x => { if(x.isIntersecting) x.target.classList.add('in'); });
+  }, {threshold: 0.1});
+  document.querySelectorAll('.fade').forEach(el => obs.observe(el));
+  setTimeout(() => {
+    document.querySelectorAll('#hero .fade').forEach(el => el.classList.add('in'));
+  }, 150);
+</script>
+</body>
+</html>
